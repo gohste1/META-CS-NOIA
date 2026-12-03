@@ -2,7 +2,7 @@
    Se algo quebrar, é aqui que se mexe. Nada muda para ninguém até a pessoa ligar uma opção (padrão = Clássico). */
 (function(){
 "use strict";
-var D={layout:"classic",dens:"comfy",btn:0,top:0,fold:1,foldInit:"open",acc:0,fsBtn:1,plusSide:"right",plusOpen:0,keys:1,bot:0,read:0,orient:"auto",player:null,barMode:"always",clock:null,c4:1,pen:null,penMode:"temp",penCols:"r,y,g,b,w",penW:6,penDur:5,penShow:1,remember:0,undoTop:null,saveTop:null,a11y:0,help:null,pef:"show",stick:0,side:0,pnSide:"right",pnW:480,reorder:null,flip:0,keep:1,rz:100};
+var D={layout:"classic",dens:"comfy",btn:0,top:0,fold:1,foldInit:"open",acc:0,fsBtn:1,plusSide:"right",plusOpen:0,keys:1,bot:0,read:0,orient:"auto",player:null,barMode:"always",clock:null,c4:1,pen:null,penMode:"temp",penCols:"r,y,g,b,w",penW:6,penDur:5,penShow:1,remember:0,undoTop:null,saveTop:null,a11y:0,help:null,pef:"show",stick:0,side:0,pnSide:"right",pnW:480,reorder:null,flip:0,keep:1,rz:100,dhud:1,dxk:1};
 var GROUPS=[["Planejar",["defs","fixo","calls","open"]],["Ferramentas",["utils","draw","timing"]],["Revisar",["demo","d2","cmp"]],["Outros",["callouts","igl","treino"]]];
 var MAIN=["defs","timing","d2","callouts"];
 function eff(x,k){return x[k]==null?x.layout==="org":!!x[k]}
@@ -132,6 +132,8 @@ function extraView(){var w=el("div"),x=xGet(),mob=P()==="mobile",nm=mob?"Celular
  w.appendChild(seg("Barra de reprodução","barMode",[["always","Sempre visível"],["touch","Só ao tocar no radar"]]));
  w.appendChild(seg("Relógio no topo do radar","clock",o3,"Quando a C4 é plantada, o relógio passa a mostrar o tempo da bomba."));
  w.appendChild(seg("C4 plantada no radar","c4",[[1,"Mostrar"],[0,"Esconder"]]));
+ w.appendChild(seg("Vida e arma da demo (Demo 2D e Timing)","dhud",ON,"Tabelinha de vida dos jogadores e lista de abates com a arma, parecido com o Skybox. Se algo estranho aparecer, desligue aqui."));
+ w.appendChild(seg("X quando o jogador morre (Timing)","dxk",ON,"Nas rotas vindas da demo, a bolinha vira um X no lugar onde o jogador morreu."));
  w.appendChild(seg("Lápis (marcar erros no radar)","pen",o3,"As marcas ficam presas ao momento do replay e só aparecem naquele trecho."));
  w.appendChild(seg("Marcas do lápis","penMode",[["temp","Temporárias"],["saved","Salvas na demo"]],"Salvas na demo: ficam na demo e vão para todos quando você publicar a demo (ou usar Publicar marcas)."));
  w.appendChild(seg("Ver as marcas dos outros","penShow",[[1,"Ver marcas"],[0,"Sem marcas"]]));
@@ -207,6 +209,7 @@ function szButtons(){$$("#map svg.map").forEach(function(s){var pa=s.parentEleme
  var g=el("div",{class:"xzb",role:"group","aria-label":"Tamanho do radar"}),a=btn("−","xzbb",function(){rzStep(-1)}),b=btn("+","xzbb",function(){rzStep(1)}),l=el("span");
  a.title="Diminuir o radar";a.setAttribute("aria-label","Diminuir o radar");b.title="Aumentar o radar";b.setAttribute("aria-label","Aumentar o radar");g.appendChild(a);g.appendChild(l);g.appendChild(b);pa.appendChild(g)});szSync()}
 window.xRadarBtns=function(){fsButtons();szButtons()};
+window.xOpt=function(k){try{return xGet()[k]}catch(e){return 1}};
 
 /* ---------- atalhos ---------- */
 function findBtn(re){return $$("#map button").filter(function(b){return re.test((b.textContent||"").trim()+" "+(b.title||"")+" "+(b.getAttribute("aria-label")||""))})[0]}

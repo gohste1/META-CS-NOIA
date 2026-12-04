@@ -2,7 +2,7 @@
    Se algo quebrar, é aqui que se mexe. Nada muda para ninguém até a pessoa ligar uma opção (padrão = Clássico). */
 (function(){
 "use strict";
-var D={layout:"classic",dens:"comfy",btn:0,top:0,fold:1,foldInit:"open",acc:0,fsBtn:1,plusSide:"right",plusOpen:0,keys:1,bot:0,read:0,orient:"auto",player:null,barMode:"always",clock:null,c4:1,pen:null,penMode:"temp",penCols:"r,y,g,b,w",penW:6,penDur:5,penShow:1,remember:0,undoTop:null,saveTop:null,a11y:0,help:null,pef:"show",stick:0,side:0,pnSide:"right",pnW:480,reorder:null,flip:0,keep:1,rz:100,dhud:1,dxk:1};
+var D={layout:"classic",dens:"comfy",btn:0,top:0,fold:1,foldInit:"open",acc:0,fsBtn:1,plusSide:"right",plusOpen:0,keys:1,bot:0,read:0,orient:"auto",player:null,barMode:"always",clock:null,c4:1,pen:null,penMode:"temp",penCols:"r,y,g,b,w",penW:6,penDur:5,penShow:1,remember:0,undoTop:null,saveTop:null,a11y:0,help:null,pef:"show",stick:0,side:0,pnSide:"right",pnW:480,reorder:null,flip:0,keep:1,rz:100,dhud:1,dxk:1,mic:1};
 var GROUPS=[["Planejar",["defs","fixo","calls","open"]],["Ferramentas",["utils","draw","timing"]],["Revisar",["demo","d2","cmp"]],["Outros",["callouts","igl","treino"]]];
 var MAIN=["defs","timing","d2","callouts"];
 function eff(x,k){return x[k]==null?x.layout==="org":!!x[k]}
@@ -134,6 +134,7 @@ function extraView(){var w=el("div"),x=xGet(),mob=P()==="mobile",nm=mob?"Celular
  w.appendChild(seg("C4 plantada no radar","c4",[[1,"Mostrar"],[0,"Esconder"]]));
  w.appendChild(seg("Vida e arma da demo (Demo 2D e Timing)","dhud",ON,"Tabelinha de vida dos jogadores e lista de abates com a arma, parecido com o Skybox. Se algo estranho aparecer, desligue aqui."));
  w.appendChild(seg("X quando o jogador morre (Timing)","dxk",ON,"Nas rotas vindas da demo, a bolinha vira um X no lugar onde o jogador morreu."));
+ w.appendChild(seg("Áudio dos mics (Demo 2D)","mic",ON,"Painel para carregar o áudio do mic de cada jogador e tocar junto com a demo. Desligue se der qualquer problema."));
  w.appendChild(seg("Lápis (marcar erros no radar)","pen",o3,"As marcas ficam presas ao momento do replay e só aparecem naquele trecho."));
  w.appendChild(seg("Marcas do lápis","penMode",[["temp","Temporárias"],["saved","Salvas na demo"]],"Salvas na demo: ficam na demo e vão para todos quando você publicar a demo (ou usar Publicar marcas)."));
  w.appendChild(seg("Ver as marcas dos outros","penShow",[[1,"Ver marcas"],[0,"Sem marcas"]]));
